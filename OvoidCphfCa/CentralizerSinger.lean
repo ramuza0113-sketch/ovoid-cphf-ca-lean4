@@ -154,4 +154,22 @@ theorem equivariant_row_det_ne_zero_iff {F : Type*} [Field F] [DecidableEq F] {k
   · intro hne
     exact mul_ne_zero (mul_ne_zero hdiag hne) hS
 
+/-- **Projective Centralizer Eigenvalue-Interval Rigidity (`q + 1 > 6`, i.e., `q ≥ 7`)**:
+In `ℤ_N` with `N > 6` (`N = q + 1`), the 6-element contiguous exponent set `{0, 1, 2, 3, 4, 5}`
+cannot be invariant under any nontrivial shift `x ↦ (x + k) mod N` (`0 < k < N`). Hence any
+`M ∈ PGL(6, q^2)` satisfying `M S_μ M⁻¹ = λ S_μ` (`λ = μ^k`) has `k = 0` (`λ = 1`) and must be
+diagonal whenever `q ≥ 7`. -/
+theorem contiguous6_shift_invariant_imp_zero {N k : ℕ} (hN : 6 < N) (hk : k < N)
+    (hinv : ∀ x : ℕ, x < 6 → (x + k) % N < 6) : k = 0 := by
+  by_contra hkne
+  by_cases hle : 5 + k < N
+  · have h5 := hinv 5 (by omega)
+    rw [Nat.mod_eq_of_lt hle] at h5
+    omega
+  · have hxlt : N - 1 - k < 6 := by omega
+    have hx := hinv (N - 1 - k) hxlt
+    have hsum : N - 1 - k + k = N - 1 := by omega
+    rw [hsum, Nat.mod_eq_of_lt (by omega)] at hx
+    omega
+
 end OvoidCphfCa

@@ -32,17 +32,20 @@ and zero custom `axiom`s.
 #print axioms OvoidCphfCa.two_pow_succ_mul_bijective
 #print axioms OvoidCphfCa.frob_coset_identity
 #print axioms OvoidCphfCa.ebert_quadric_plane_conic_reduction
+#print axioms OvoidCphfCa.ebert_conic_pullback_nonvanishing
 #print axioms OvoidCphfCa.quartic_conic_pullback_roots_le_four
 #print axioms OvoidCphfCa.odd_sq_succ_antipodal_fixed
 #print axioms OvoidCphfCa.coprime_two_half_odd_sq_succ
 #print axioms OvoidCphfCa.cosetAffineEquiv
 #print axioms OvoidCphfCa.cosetAffine_shift_equivariant
 #print axioms OvoidCphfCa.cosetAffine_flip_no_fixed_points
+#print axioms OvoidCphfCa.cosetAffine_shear_moves_odd_origin
 
 -- Module 4 (`OvoidCphfCa.CentralizerSinger`): Full Centralizer Rationality & Two-Orbit Equivariance
 #print axioms OvoidCphfCa.centralizer_reciprocal_hermitian
 #print axioms OvoidCphfCa.hilbert90_trace_descent_fixed
 #print axioms OvoidCphfCa.equivariant_row_det_ne_zero_iff
+#print axioms OvoidCphfCa.contiguous6_shift_invariant_imp_zero
 
 -- Module 5 (`OvoidCphfCa.CertifiedWitnesses`): Pure-Kernel Certified Witnesses (ACM(3,5), SCPHF(3;25,5,4), SCPHF(2;12,5,6))
 #print axioms OvoidCphfCa.allChoose4_sound

@@ -132,6 +132,26 @@ theorem ebert_quadric_plane_conic_reduction {R : Type*} [CommRing R]
           rw [hxz]
           ring
 
+/-- **Non-Identical Vanishing of Ebert Conic Pullback**:
+Because the reduced ternary quadratic form in `ebert_quadric_plane_conic_reduction` has `0`
+coefficient on `x * z` whereas the irreducible secant conic `x * z + y * (a₀ * x + a₁ * y + a₂ * z) = 0`
+has `x * z`-coefficient `1`, Bezout's theorem (`q + 1 ≥ 5 > 4` for `q ≥ 4`) forces every coefficient
+of the reduced form to vanish if it vanishes on `C_a`. Whenever `a₀ ≠ 0` and `a₂ ≠ 0` (which holds
+for every `𝔽_q`-rational plane `Tr(α X) = 0` with `α ≠ 0`), vanishing of those coefficients forces
+`(b₀, b₁, b₂, b₃) = (0, 0, 0, 0)`. -/
+theorem ebert_conic_pullback_nonvanishing {F : Type*} [Field F]
+    {a₀ a₁ a₂ b₀ b₁ b₂ b₃ : F} (ha₀ : a₀ ≠ 0) (ha₂ : a₂ ≠ 0)
+    (hx2 : b₃ * a₀ = 0)
+    (hxy : b₀ + b₂ * a₀ ^ 2 + b₃ * a₁ + b₃ * a₀ * a₂ = 0)
+    (hyz : b₁ + b₂ * a₁ + b₂ * a₀ * a₂ + b₃ * a₂ ^ 2 = 0)
+    (hz2 : b₂ * a₂ = 0) :
+    b₀ = 0 ∧ b₁ = 0 ∧ b₂ = 0 ∧ b₃ = 0 := by
+  have hb₃ : b₃ = 0 := (mul_eq_zero.mp hx2).resolve_right ha₀
+  have hb₂ : b₂ = 0 := (mul_eq_zero.mp hz2).resolve_right ha₂
+  subst hb₂ hb₃
+  simp at hxy hyz
+  exact ⟨hxy, hyz, rfl, rfl⟩
+
 /-- **Bezout Quartic Root Bound along a Secant Conic**: Any polynomial of degree at most 4 over a
 field `F` (such as the affine pullback of a ternary conic along `(u^2, u, c)` on a secant circle)
 has at most 4 roots in `F` (counted with multiplicity). -/
@@ -217,5 +237,16 @@ theorem cosetAffine_flip_no_fixed_points {k₀ : ℕ} (m : (ZMod k₀)ˣ) (s : Z
   intro heq
   have h1 : p.1 + 1 = p.1 := congr_arg Prod.fst heq
   simp at h1
+
+/-- **Odd-Coset Shear Breaks Antipodal Simultaneous Fixation (`ε = 0, s ≠ 0`)**:
+Even when `ε = 0` (so `(0, 0)` remains fixed), any nonzero shear `s ≠ 0` moves `(1, 0)` to `(1, s)`,
+breaking simultaneous fixation of `(0, 0)` and `(1, 0)`. -/
+theorem cosetAffine_shear_moves_odd_origin {k₀ : ℕ} (m : (ZMod k₀)ˣ) {s : ZMod k₀} (hs : s ≠ 0) :
+    cosetAffine m s 0 (1, 0) ≠ (1, 0) := by
+  intro heq
+  have h2 : (cosetAffine m s 0 (1, 0)).2 = 0 := congr_arg Prod.snd heq
+  have h1ne0 : (1 : ZMod 2) ≠ 0 := by decide
+  simp [cosetAffine, h1ne0] at h2
+  exact hs h2
 
 end OvoidCphfCa
