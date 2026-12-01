@@ -1,0 +1,22 @@
+name: Lean 4 CI & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Verify Zero Sorry and Zero Custom Axioms
+        run: |
+          out=$(lake env lean scripts/verify_axioms.lean)
+          echo "$out"
+          if echo "$out" | grep -E "sorryAx|ofReduceBool"; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi

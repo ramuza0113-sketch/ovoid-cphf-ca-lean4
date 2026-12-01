@@ -1,0 +1,25 @@
+{
+  "title": "Lean 4 Formal Verification of Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families",
+  "description": "Complete Lean 4 (v4.35.0 + Mathlib v4.35.0) formal verification (zero sorry, zero custom axioms, zero Lean.ofReduceBool) and verified finite-geometry witness archive accompanying 'Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families', establishing 56 non-dominated upper bounds and 156 improved entries for strength-4 covering arrays CAN(4, k, v) (6 <= v <= 25).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Hashimoto, Katsutoshi",
+      "affiliation": "Independent Researcher, Kyoto, Japan",
+      "orcid": "0009-0009-8292-5085"
+    }
+  ],
+  "keywords": [
+    "covering arrays",
+    "covering perfect hash families",
+    "Sherwood covering perfect hash families",
+    "ovoids",
+    "Miquelian Moebius planes",
+    "normal rational curves",
+    "Singer cycles",
+    "formal verification",
+    "Lean 4",
+    "Mathlib"
+  ]
+}

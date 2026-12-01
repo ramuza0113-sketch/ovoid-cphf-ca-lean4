@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or the verified ovoid CPHF and covering array constructions, please cite it as below."
+authors:
+  - family-names: "Hashimoto"
+    given-names: "Katsutoshi"
+    orcid: "https://orcid.org/0009-0009-8292-5085"
+    affiliation: "Independent Researcher, Kyoto, Japan"
+title: "Lean 4 Formal Verification of Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families"
+version: 1.0.0
+url: "https://github.com/ramuza0113-sketch/ovoid-cphf-ca-lean4"
+date-released: 2026-12-01
+license: MIT
