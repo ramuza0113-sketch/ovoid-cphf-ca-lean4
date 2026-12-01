@@ -7,6 +7,7 @@ authors:
     affiliation: "Independent Researcher, Kyoto, Japan"
 title: "Lean 4 Formal Verification of Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families"
 version: 1.0.0
+doi: 10.5281/zenodo.24707684
 url: "https://github.com/ramuza0113-sketch/ovoid-cphf-ca-lean4"
 date-released: 2026-12-01
 license: MIT

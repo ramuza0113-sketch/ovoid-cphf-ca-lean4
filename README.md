@@ -2,7 +2,9 @@
 
 **Author:** Katsutoshi Hashimoto (Independent Researcher, Kyoto, Japan; ORCID: [`0009-0009-8292-5085`](https://orcid.org/0009-0009-8292-5085))  
 **Toolchain:** `leanprover/lean4:v4.35.0` + `Mathlib v4.35.0`  
-**Verification Standard:** `0 sorry`, `0 custom axioms`, `0 Lean.ofReduceBool` (`0 native_decide`), `0 compiler warnings`
+**Verification Standard:** `0 sorry`, `0 custom axioms`, `0 Lean.ofReduceBool` (`0 native_decide`), `0 compiler warnings`  
+**Zenodo Software DOI (`v1.0.0`):** [`10.5281/zenodo.24707684`](https://doi.org/10.5281/zenodo.24707684) (Concept DOI: [`10.5281/zenodo.24707683`](https://doi.org/10.5281/zenodo.24707683))  
+**Accompanying Preprint DOI (`v1.0.0`):** [`10.5281/zenodo.24707785`](https://doi.org/10.5281/zenodo.24707785) (Concept DOI: [`10.5281/zenodo.24707784`](https://doi.org/10.5281/zenodo.24707784))
 
 This repository provides a complete, self-contained `Lean 4` formalization and independent computational witness archive accompanying the paper:
 
